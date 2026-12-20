@@ -416,28 +416,6 @@ export default function AuthView({ initialMode = 'login', redirectTo = '/account
                 </>
               )}
             </p>
-
-            {/* Compact Demo Quick-Fill (Customer only — Admin signs in via /admin/login) */}
-            {mode === 'login' && (
-              <div className="mt-7 pt-5 border-t border-[var(--line)] flex items-center justify-between gap-3">
-                <p className="text-[12px] font-medium text-[var(--muted)]">
-                  Try demo customer account
-                </p>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setForm((f) => ({
-                      ...f,
-                      email: 'maya@orenfold.example',
-                      password: 'customer123',
-                    }))
-                  }
-                  className="h-9 px-3.5 border border-[var(--line-strong)] bg-white rounded-sm text-[13px] font-medium text-[var(--ink)] hover:bg-[var(--surface)] transition-colors"
-                >
-                  Fill Customer
-                </button>
-              </div>
-            )}
           </div>
         </div>
       </div>

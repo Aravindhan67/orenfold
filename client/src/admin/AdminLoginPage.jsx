@@ -134,20 +134,6 @@ export default function AdminLoginPage() {
             )}
           </button>
         </form>
-
-        <div className="mt-6 pt-5 border-t border-[var(--line)] flex items-center justify-between gap-3">
-          <span className="text-[12px] text-[var(--muted)]">Demo owner login</span>
-          <button
-            type="button"
-            onClick={() => {
-              setEmail('admin@orenfold.example');
-              setPassword('admin123');
-            }}
-            className="h-8 px-3 border border-[var(--line-strong)] bg-white hover:bg-[var(--surface)] rounded-sm text-[12.5px] font-medium transition-colors"
-          >
-            Fill Admin Credentials
-          </button>
-        </div>
       </div>
 
       <p className="text-center text-[12px] text-white/40 max-w-[1160px] mx-auto">
