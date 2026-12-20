@@ -169,7 +169,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Search Bar */}
-      <div className="md:hidden px-4 pb-2.5 bg-white">
+      <div className="md:hidden px-4 pb-2.5 bg-white border-b border-[var(--line)]">
         <form
           onSubmit={submitSearch}
           className="flex items-center h-10 bg-[#f4f2ec] border border-[var(--line)] focus-within:border-[var(--ink)] focus-within:bg-white rounded-sm overflow-hidden"
@@ -189,21 +189,6 @@ export default function Navbar() {
             Go
           </button>
         </form>
-      </div>
-
-      {/* Secondary Category & Deals Ribbon */}
-      <div className="border-t border-[var(--line)] bg-[#faf9f5]">
-        <div className="container-page h-10 flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar">
-          {CATEGORY_RIBBON.map((link) => (
-            <Link
-              key={link.label}
-              to={link.to}
-              className="text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] whitespace-nowrap shrink-0 transition-colors"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
       </div>
 
       {/* Mobile Slide-Over Menu */}
