@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#181715"/>
+  <!-- Outer folded lapel ring -->
+  <path d="M32 13C21.5066 13 13 21.5066 13 32C13 42.4934 21.5066 51 32 51C42.4934 51 51 42.4934 51 32" stroke="#F6F4EF" stroke-width="4.2" stroke-linecap="square"/>
+  <!-- Inner geometric fold creating the tailored 'Orenfold' crease -->
+  <path d="M51 32C51 21.5066 42.4934 13 32 13" stroke="#9EA998" stroke-width="4.2" stroke-linecap="square"/>
+  <path d="M23.5 40.5L40.5 23.5" stroke="#F6F4EF" stroke-width="3.4" stroke-linecap="square"/>
+  <circle cx="32" cy="32" r="2.6" fill="#D9B96E"/>
+</svg>
