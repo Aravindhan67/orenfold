@@ -57,13 +57,20 @@ export default function HomePage() {
   const countdown = useDealCountdown();
 
   useEffect(() => {
-    Promise.all([
-      api.getProducts({ featured: 'true' }),
-      api.getProducts({ bestseller: 'true' }),
-    ])
-      .then(([featRes, bestRes]) => {
-        setFeatured(featRes.products.slice(0, 4));
-        setBestsellers(bestRes.products.slice(0, 4));
+    api
+      .getProducts({ sort: 'featured' })
+      .then((res) => {
+        const all = res.products || [];
+        const deals = all.filter((p) => p.featured).slice(0, 4);
+        const dealIds = new Set(deals.map((p) => p._id));
+        const otherProducts = all.filter((p) => !dealIds.has(p._id));
+        const distinctBestsellers = [
+          ...otherProducts.filter((p) => p.bestseller),
+          ...otherProducts.filter((p) => !p.bestseller),
+        ].slice(0, 4);
+
+        setFeatured(deals);
+        setBestsellers(distinctBestsellers);
       })
       .finally(() => setLoading(false));
   }, []);
