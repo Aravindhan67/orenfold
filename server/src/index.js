@@ -6,7 +6,7 @@ import cors from 'cors';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
-import { connectDatabase, isMongoConnected } from './config/db.js';
+import { connectDatabase, getDatabaseDiagnostics } from './config/db.js';
 import { bootstrapSeedIfEmpty } from './services/repository.js';
 import productRoutes from './routes/productRoutes.js';
 import authRoutes from './routes/authRoutes.js';
@@ -49,12 +49,16 @@ app.use(cors(corsOptions));
 app.options('*', cors(corsOptions));
 app.use(express.json({ limit: '2mb' }));
 
-// Health check endpoint
+// Health check endpoint with sanitized DB diagnostics
 app.get('/api/health', (_req, res) => {
+  const db = getDatabaseDiagnostics();
   res.json({
     ok: true,
     brand: 'Orenfold',
-    database: isMongoConnected() ? 'mongodb' : 'local-json-fallback',
+    database: db.mode,
+    mongoUriConfigured: db.mongoUriConfigured,
+    databaseName: db.databaseName,
+    dbError: db.error,
     timestamp: new Date().toISOString(),
   });
 });
