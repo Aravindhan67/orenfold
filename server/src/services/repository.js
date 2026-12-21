@@ -60,6 +60,7 @@ async function ensureLocalStore() {
     }
     // Auto-upgrade any stale USD/low prices (< 500) or missing colorway/rating fields
     const hasStalePrices = storeCache.products.some((p) => Number(p.price) < 500 || !p.rating);
+    let dirty = false;
     if (hasStalePrices) {
       const now = new Date().toISOString();
       const bySlug = new Map(seedProducts.map((sp) => [sp.slug, sp]));
@@ -78,8 +79,29 @@ async function ensureLocalStore() {
           updatedAt: now,
         };
       });
-      await persistLocalStore();
+      dirty = true;
       console.log('[Seed] Upgraded local store products to real INR prices, ratings, and colorway images.');
+    }
+
+    // Auto-insert any newly added seed products missing from the local store
+    const existingSlugs = new Set(storeCache.products.map((p) => p.slug));
+    const missingProducts = seedProducts.filter((sp) => !existingSlugs.has(sp.slug));
+    if (missingProducts.length > 0) {
+      const now = new Date().toISOString();
+      for (const mp of missingProducts) {
+        storeCache.products.push({
+          _id: makeId(),
+          ...mp,
+          createdAt: now,
+          updatedAt: now,
+        });
+      }
+      dirty = true;
+      console.log(`[Seed] Added ${missingProducts.length} new products to local store.`);
+    }
+
+    if (dirty) {
+      await persistLocalStore();
     }
     return storeCache;
   } catch {
@@ -176,10 +198,12 @@ async function persistLocalStore() {
 
 export async function bootstrapSeedIfEmpty() {
   if (isMongoConnected()) {
-    const productCount = await Product.countDocuments();
-    if (productCount === 0) {
-      await Product.insertMany(seedProducts);
-      console.log(`[Seed] Inserted ${seedProducts.length} products into MongoDB.`);
+    const existing = await Product.find({}, { slug: 1 }).lean();
+    const existingSlugs = new Set(existing.map((p) => p.slug));
+    const missing = seedProducts.filter((sp) => !existingSlugs.has(sp.slug));
+    if (missing.length > 0) {
+      await Product.insertMany(missing);
+      console.log(`[Seed] Inserted ${missing.length} new products into MongoDB.`);
     }
     const adminExists = await User.findOne({ email: ADMIN_EMAIL });
     if (!adminExists) {

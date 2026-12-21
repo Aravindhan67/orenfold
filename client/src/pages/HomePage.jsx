@@ -22,10 +22,10 @@ import QuickSizeModal from '../components/product/QuickSizeModal.jsx';
 const QUICK_CATEGORIES = [
   { name: 'Outerwear', priceNote: 'From ₹3,999', image: '/images/prod-wool-overcoat.jpg', to: '/shop?category=Outerwear' },
   { name: 'Tops & Shirts', priceNote: 'From ₹1,299', image: '/images/prod-heavy-tee-bone.jpg', to: '/shop?category=Tops' },
-  { name: 'Knitwear', priceNote: 'From ₹4,499', image: '/images/prod-merino-knit.jpg', to: '/shop?category=Knitwear' },
-  { name: 'Trousers', priceNote: 'From ₹2,899', image: '/images/prod-pleated-trouser.jpg', to: '/shop?category=Bottoms' },
-  { name: 'Dresses', priceNote: 'From ₹4,299', image: '/images/prod-knit-dress.jpg', to: '/shop?category=Dresses' },
-  { name: 'Accessories', priceNote: 'From ₹2,499', image: '/images/prod-canvas-tote.jpg', to: '/shop?category=Accessories' },
+  { name: 'Knitwear', priceNote: 'From ₹2,699', image: '/images/prod-merino-knit.jpg', to: '/shop?category=Knitwear' },
+  { name: 'Trousers', priceNote: 'From ₹2,499', image: '/images/prod-pleated-trouser.jpg', to: '/shop?category=Bottoms' },
+  { name: 'Dresses', priceNote: 'From ₹3,799', image: '/images/prod-knit-dress.jpg', to: '/shop?category=Dresses' },
+  { name: 'Accessories', priceNote: 'From ₹1,199', image: '/images/prod-canvas-tote.jpg', to: '/shop?category=Accessories' },
 ];
 
 const OFFERS = [
@@ -372,7 +372,7 @@ export default function HomePage() {
               to="/shop"
               className="h-11 px-7 bg-[#f6f4ef] text-[#181715] hover:bg-white rounded-sm text-[14px] font-semibold inline-flex items-center gap-2 transition-colors"
             >
-              Browse All 11 Styles <ArrowRight className="w-4 h-4" />
+              Browse All 24 Styles <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
