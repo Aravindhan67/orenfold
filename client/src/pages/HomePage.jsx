@@ -372,7 +372,7 @@ export default function HomePage() {
               to="/shop"
               className="h-11 px-7 bg-[#f6f4ef] text-[#181715] hover:bg-white rounded-sm text-[14px] font-semibold inline-flex items-center gap-2 transition-colors"
             >
-              Browse All 41 Styles <ArrowRight className="w-4 h-4" />
+              Browse All 62 Styles <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
