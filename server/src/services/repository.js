@@ -58,29 +58,34 @@ async function ensureLocalStore() {
     if (!Array.isArray(storeCache.products) || storeCache.products.length === 0) {
       throw new Error('Empty local store');
     }
-    // Auto-upgrade any stale USD/low prices (< 500) or missing colorway/rating fields
-    const hasStalePrices = storeCache.products.some((p) => Number(p.price) < 500 || !p.rating);
+    // Auto-upgrade any stale USD/low prices (< 500), missing ratings, or single-color products
+    const bySlug = new Map(seedProducts.map((sp) => [sp.slug, sp]));
     let dirty = false;
-    if (hasStalePrices) {
-      const now = new Date().toISOString();
-      const bySlug = new Map(seedProducts.map((sp) => [sp.slug, sp]));
-      storeCache.products = storeCache.products.map((p) => {
-        const fresh = bySlug.get(p.slug);
-        if (!fresh) return p;
-        return {
-          ...p,
-          price: fresh.price,
-          compareAtPrice: fresh.compareAtPrice,
-          rating: fresh.rating,
-          reviewCount: fresh.reviewCount,
-          badge: fresh.badge,
-          colors: fresh.colors,
-          images: fresh.images,
-          updatedAt: now,
-        };
-      });
+    storeCache.products = storeCache.products.map((p) => {
+      const fresh = bySlug.get(p.slug);
+      if (!fresh) return p;
+      const needsPrice = Number(p.price) < 500 || !p.rating;
+      const needsColors = !Array.isArray(p.colors) || p.colors.length < fresh.colors.length;
+      if (!needsPrice && !needsColors) return p;
       dirty = true;
-      console.log('[Seed] Upgraded local store products to real INR prices, ratings, and colorway images.');
+      return {
+        ...p,
+        ...(needsPrice
+          ? {
+              price: fresh.price,
+              compareAtPrice: fresh.compareAtPrice,
+              rating: fresh.rating,
+              reviewCount: fresh.reviewCount,
+              badge: fresh.badge,
+            }
+          : {}),
+        colors: fresh.colors,
+        images: fresh.images,
+        updatedAt: new Date().toISOString(),
+      };
+    });
+    if (dirty) {
+      console.log('[Seed] Synced updated prices, ratings, and multi-color options into local store.');
     }
 
     // Auto-insert any newly added seed products missing from the local store
@@ -198,12 +203,24 @@ async function persistLocalStore() {
 
 export async function bootstrapSeedIfEmpty() {
   if (isMongoConnected()) {
-    const existing = await Product.find({}, { slug: 1 }).lean();
-    const existingSlugs = new Set(existing.map((p) => p.slug));
-    const missing = seedProducts.filter((sp) => !existingSlugs.has(sp.slug));
+    const existing = await Product.find({}, { slug: 1, colors: 1 }).lean();
+    const existingMap = new Map(existing.map((p) => [p.slug, p]));
+    const missing = seedProducts.filter((sp) => !existingMap.has(sp.slug));
     if (missing.length > 0) {
       await Product.insertMany(missing);
       console.log(`[Seed] Inserted ${missing.length} new products into MongoDB.`);
+    }
+    // Sync multi-color options onto any existing MongoDB products with fewer colors
+    let updatedColors = 0;
+    for (const sp of seedProducts) {
+      const cur = existingMap.get(sp.slug);
+      if (cur && (!Array.isArray(cur.colors) || cur.colors.length < sp.colors.length)) {
+        await Product.updateOne({ slug: sp.slug }, { $set: { colors: sp.colors, images: sp.images } });
+        updatedColors++;
+      }
+    }
+    if (updatedColors > 0) {
+      console.log(`[Seed] Updated color options on ${updatedColors} existing MongoDB products.`);
     }
     const adminExists = await User.findOne({ email: ADMIN_EMAIL });
     if (!adminExists) {

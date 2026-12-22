@@ -54,7 +54,8 @@ export default function QuickSizeModal({ product, initialColor, onClose }) {
             <img
               src={activeVariant?.image || product.images?.[0]}
               alt={product.name}
-              className="w-16 aspect-[3/4] object-cover bg-[var(--surface)] rounded-sm"
+              style={activeVariant?.filter ? { filter: activeVariant.filter } : undefined}
+              className="w-16 aspect-[3/4] object-cover bg-[var(--surface)] rounded-sm transition-all duration-300"
             />
             <div>
               <h3 className="text-[16px] font-semibold text-[var(--ink)]">{product.name}</h3>

@@ -51,7 +51,8 @@ export default function ProductCard({ product, onQuickAdd }) {
             src={displayImage}
             alt={product.name}
             loading="lazy"
-            className="w-full h-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+            style={activeColor?.filter ? { filter: activeColor.filter } : undefined}
+            className="w-full h-full object-cover object-top transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
           />
         </Link>
 

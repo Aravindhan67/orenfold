@@ -270,6 +270,8 @@ export const seedProducts = [
     sizes: ['One Size'],
     colors: [
       { name: 'Raw Ecru / Saddle', hex: '#E3DBC8', image: '/images/prod-canvas-tote.jpg' },
+      { name: 'Smoked Charcoal', hex: '#383734', image: '/images/prod-canvas-tote.jpg', filter: 'grayscale(0.85) brightness(0.72) contrast(1.12)' },
+      { name: 'Warm Sand', hex: '#C7B69B', image: '/images/prod-canvas-tote.jpg', filter: 'sepia(0.24) brightness(0.94) contrast(1.05)' },
     ],
     images: ['/images/prod-canvas-tote.jpg'],
     stock: 41,
@@ -325,6 +327,8 @@ export const seedProducts = [
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Stone Beige', hex: '#C9BFA9', image: '/images/prod-trench-coat.jpg' },
+      { name: 'Deep Charcoal', hex: '#2F2E2C', image: '/images/prod-trench-coat.jpg', filter: 'grayscale(0.84) brightness(0.68) contrast(1.16)' },
+      { name: 'Warm Khaki', hex: '#A99677', image: '/images/prod-trench-coat.jpg', filter: 'sepia(0.26) brightness(0.90) contrast(1.06)' },
     ],
     images: ['/images/prod-trench-coat.jpg'],
     stock: 22,
@@ -353,8 +357,9 @@ export const seedProducts = [
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
       { name: 'Sage Mist', hex: '#8E978B', image: '/images/prod-oxford-shirt.jpg' },
+      { name: 'Chalk Blue', hex: '#8FA5BA', image: '/images/prod-oxford-shirt-blue.jpg' },
     ],
-    images: ['/images/prod-oxford-shirt.jpg'],
+    images: ['/images/prod-oxford-shirt.jpg', '/images/prod-oxford-shirt-blue.jpg'],
     stock: 46,
     featured: false,
     bestseller: true,
@@ -381,6 +386,8 @@ export const seedProducts = [
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Warm Taupe', hex: '#7C7268', image: '/images/prod-hoodie-taupe.jpg' },
+      { name: 'Washed Charcoal', hex: '#2F2E2C', image: '/images/prod-hoodie-taupe.jpg', filter: 'grayscale(0.85) brightness(0.68) contrast(1.15)' },
+      { name: 'Oatmeal Ash', hex: '#C7C1B8', image: '/images/prod-hoodie-taupe.jpg', filter: 'brightness(1.18) contrast(0.92) saturate(0.58)' },
     ],
     images: ['/images/prod-hoodie-taupe.jpg'],
     stock: 39,
@@ -407,8 +414,9 @@ export const seedProducts = [
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Forest Olive', hex: '#3D4A3A', image: '/images/prod-quarter-zip.jpg' },
+      { name: 'Slate Navy', hex: '#2D3A4B', image: '/images/prod-quarter-zip-navy.jpg' },
     ],
-    images: ['/images/prod-quarter-zip.jpg'],
+    images: ['/images/prod-quarter-zip.jpg', '/images/prod-quarter-zip-navy.jpg'],
     stock: 26,
     featured: false,
     bestseller: false,
@@ -433,6 +441,8 @@ export const seedProducts = [
     sizes: ['XS', 'S', 'M', 'L'],
     colors: [
       { name: 'Deep Charcoal', hex: '#2B2B29', image: '/images/prod-cardigan-charcoal.jpg' },
+      { name: 'Warm Espresso', hex: '#4A392F', image: '/images/prod-cardigan-charcoal.jpg', filter: 'sepia(0.32) brightness(0.94) contrast(1.08)' },
+      { name: 'Stone Grey', hex: '#8F8B85', image: '/images/prod-cardigan-charcoal.jpg', filter: 'brightness(1.22) contrast(0.92) saturate(0.35)' },
     ],
     images: ['/images/prod-cardigan-charcoal.jpg'],
     stock: 20,
@@ -461,8 +471,9 @@ export const seedProducts = [
     sizes: ['28', '30', '32', '34', '36'],
     colors: [
       { name: 'Deep Indigo', hex: '#253042', image: '/images/prod-selvedge-denim.jpg' },
+      { name: 'Washed Black', hex: '#2A2A29', image: '/images/prod-selvedge-denim-black.jpg' },
     ],
-    images: ['/images/prod-selvedge-denim.jpg'],
+    images: ['/images/prod-selvedge-denim.jpg', '/images/prod-selvedge-denim-black.jpg'],
     stock: 34,
     featured: false,
     bestseller: true,
@@ -487,6 +498,8 @@ export const seedProducts = [
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Natural Oatmeal', hex: '#D6CCBD', image: '/images/prod-linen-pant.jpg' },
+      { name: 'Slate Charcoal', hex: '#3B3A37', image: '/images/prod-linen-pant.jpg', filter: 'grayscale(0.86) brightness(0.68) contrast(1.15)' },
+      { name: 'Warm Sand', hex: '#BDAE94', image: '/images/prod-linen-pant.jpg', filter: 'sepia(0.26) brightness(0.92) contrast(1.05)' },
     ],
     images: ['/images/prod-linen-pant.jpg'],
     stock: 44,
@@ -515,8 +528,9 @@ export const seedProducts = [
     sizes: ['XS', 'S', 'M', 'L'],
     colors: [
       { name: 'Heritage Olive', hex: '#414B3C', image: '/images/prod-poplin-dress.jpg' },
+      { name: 'Deep Espresso', hex: '#3C2D26', image: '/images/prod-poplin-dress-espresso.jpg' },
     ],
-    images: ['/images/prod-poplin-dress.jpg'],
+    images: ['/images/prod-poplin-dress.jpg', '/images/prod-poplin-dress-espresso.jpg'],
     stock: 25,
     featured: false,
     bestseller: true,
@@ -541,6 +555,8 @@ export const seedProducts = [
     sizes: ['XS', 'S', 'M', 'L'],
     colors: [
       { name: 'Terracotta Clay', hex: '#9E5E43', image: '/images/prod-linen-dress.jpg' },
+      { name: 'Deep Espresso', hex: '#473429', image: '/images/prod-linen-dress.jpg', filter: 'brightness(0.70) contrast(1.16) saturate(0.72)' },
+      { name: 'Muted Slate', hex: '#63625E', image: '/images/prod-linen-dress.jpg', filter: 'grayscale(0.82) brightness(0.86) contrast(1.08)' },
     ],
     images: ['/images/prod-linen-dress.jpg'],
     stock: 28,
@@ -567,6 +583,8 @@ export const seedProducts = [
     sizes: ['XS', 'S', 'M', 'L'],
     colors: [
       { name: 'Espresso Black', hex: '#24211E', image: '/images/prod-shift-dress.jpg' },
+      { name: 'Warm Taupe', hex: '#7C7268', image: '/images/prod-shift-dress.jpg', filter: 'sepia(0.24) brightness(1.22) contrast(0.94)' },
+      { name: 'Slate Grey', hex: '#626365', image: '/images/prod-shift-dress.jpg', filter: 'grayscale(0.90) brightness(1.16) contrast(0.96)' },
     ],
     images: ['/images/prod-shift-dress.jpg'],
     stock: 19,
@@ -595,8 +613,9 @@ export const seedProducts = [
     sizes: ['30', '32', '34', '36'],
     colors: [
       { name: 'Dark Espresso', hex: '#3D2B22', image: '/images/prod-leather-belt.jpg' },
+      { name: 'Obsidian Black', hex: '#222120', image: '/images/prod-leather-belt-black.jpg' },
     ],
-    images: ['/images/prod-leather-belt.jpg'],
+    images: ['/images/prod-leather-belt.jpg', '/images/prod-leather-belt-black.jpg'],
     stock: 50,
     featured: false,
     bestseller: true,
@@ -621,6 +640,8 @@ export const seedProducts = [
     sizes: ['One Size'],
     colors: [
       { name: 'Oatmeal Melange', hex: '#D6CCBD', image: '/images/prod-wool-scarf.jpg' },
+      { name: 'Deep Charcoal', hex: '#302F2D', image: '/images/prod-wool-scarf.jpg', filter: 'grayscale(0.88) brightness(0.64) contrast(1.18)' },
+      { name: 'Warm Camel', hex: '#B1916D', image: '/images/prod-wool-scarf.jpg', filter: 'sepia(0.36) brightness(0.88) contrast(1.08)' },
     ],
     images: ['/images/prod-wool-scarf.jpg'],
     stock: 42,
@@ -647,8 +668,9 @@ export const seedProducts = [
     sizes: ['One Size'],
     colors: [
       { name: 'Heritage Olive', hex: '#3D4A3A', image: '/images/prod-twill-cap.jpg' },
+      { name: 'Deep Charcoal', hex: '#2E2D2B', image: '/images/prod-twill-cap-charcoal.jpg' },
     ],
-    images: ['/images/prod-twill-cap.jpg'],
+    images: ['/images/prod-twill-cap.jpg', '/images/prod-twill-cap-charcoal.jpg'],
     stock: 60,
     featured: false,
     bestseller: false,
@@ -729,8 +751,10 @@ export const seedProducts = [
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Olive Charcoal', hex: '#3A4638', image: '/images/prod-wool-overcoat-alt.jpg' },
+      { name: 'Deep Charcoal', hex: '#2B2B29', image: '/images/prod-wool-overcoat-charcoal.jpg' },
+      { name: 'Espresso', hex: '#44342B', image: '/images/prod-wool-overcoat-espresso.jpg' },
     ],
-    images: ['/images/prod-wool-overcoat-alt.jpg'],
+    images: ['/images/prod-wool-overcoat-alt.jpg', '/images/prod-wool-overcoat-charcoal.jpg', '/images/prod-wool-overcoat-espresso.jpg'],
     stock: 21,
     featured: false,
     bestseller: false,
@@ -782,8 +806,10 @@ export const seedProducts = [
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Washed Charcoal', hex: '#2F2E2C', image: '/images/prod-linen-overshirt-charcoal.jpg' },
+      { name: 'Stone Olive', hex: '#5D6153', image: '/images/prod-linen-overshirt-olive.jpg' },
+      { name: 'Sandstone', hex: '#C6B49B', image: '/images/prod-linen-overshirt.jpg' },
     ],
-    images: ['/images/prod-linen-overshirt-charcoal.jpg'],
+    images: ['/images/prod-linen-overshirt-charcoal.jpg', '/images/prod-linen-overshirt-olive.jpg', '/images/prod-linen-overshirt.jpg'],
     stock: 23,
     featured: false,
     bestseller: false,

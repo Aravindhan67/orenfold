@@ -139,6 +139,8 @@ export default function ProductDetailPage() {
     : 0;
   const savings = hasDiscount ? Number(product.compareAtPrice) - Number(product.price) : 0;
 
+  const activeColorObj = product?.colors?.find((c) => c.name === selectedColor) || product?.colors?.[0];
+
   return (
     <PageTransition className="container-page py-6 sm:py-10">
       <div className="mb-6 flex items-center gap-2 text-[13px] text-[var(--muted)]">
@@ -181,9 +183,10 @@ export default function ProductDetailPage() {
           <div className="flex-1 aspect-[3/4] bg-[var(--surface)] overflow-hidden rounded-sm relative">
             <AnimatePresence mode="wait">
               <motion.img
-                key={activeImage}
+                key={`${activeImage}-${activeColorObj?.name || ''}`}
                 src={activeImage}
                 alt={product.name}
+                style={activeColorObj?.filter ? { filter: activeColorObj.filter } : undefined}
                 initial={{ opacity: 0.35, scale: 1.015 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0.35 }}

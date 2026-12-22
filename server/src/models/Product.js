@@ -5,6 +5,7 @@ const colorVariantSchema = new mongoose.Schema(
     name: { type: String, required: true, trim: true },
     hex: { type: String, required: true, trim: true },
     image: { type: String, trim: true },
+    filter: { type: String, default: '', trim: true },
   },
   { _id: false }
 );
